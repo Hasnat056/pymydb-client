@@ -15,12 +15,6 @@ uses, so it can talk to `mydbd` over either a Unix domain socket or TCP.
 pip install pymydb-client
 ```
 
-Or, from a local checkout of the MyDB repo:
-
-```bash
-pip install /path/to/MyDB-Database-Engine/libs/python/pymydb-client
-```
-
 ## Usage
 
 ```python
@@ -29,8 +23,6 @@ from pymydb_client import connect
 # Over TCP (mydbd's default TCP listener, 0.0.0.0:4442)
 conn = connect(host="127.0.0.1", port=4442, user="root", password="yourpass")
 
-# Or over the Unix socket instead (same machine as mydbd)
-# conn = connect(unix_path="/run/mydb/mydb.sock", user="root", password="yourpass")
 
 print(conn.query("SHOW DATABASES;"))
 conn.close()
